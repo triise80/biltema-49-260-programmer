@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" font-family="-apple-system, system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#1b211d">
+  <title>Wiring between the computer, the USB serial chip in the cable and the 2.5 mm plug for the Biltema 49-260</title>
+  <rect width="920" height="480" fill="#fff"/>
+  <rect x="250" y="30" width="650" height="370" rx="12" fill="none" stroke="#5d675f" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="270" y="56" font-size="13" fill="#5d675f">Biltema cable 40-979</text>
+  <g fill="#f4f5f1" stroke="#1b211d" stroke-width="2">
+    <rect x="30" y="140" width="140" height="90" rx="8"/>
+    <rect x="280" y="80" width="200" height="230" rx="8"/>
+  </g>
+  <text x="100" y="191" text-anchor="middle" font-weight="600">Computer</text>
+  <path d="M170 185H280" stroke="#1b211d" stroke-width="6"/>
+  <text x="210" y="172" text-anchor="middle" font-size="13">USB</text>
+  <text x="300" y="110" font-weight="600">USB serial chip</text>
+  <text x="300" y="131" font-size="13" fill="#5d675f">Prolific PL2303</text>
+  <g font-weight="600" text-anchor="end"><text x="464" y="165">TXD</text><text x="464" y="220">RXD</text><text x="464" y="275">GND</text></g>
+  <path d="M480 160H820V332" fill="none" stroke="#b4500f" stroke-width="3"/>
+  <path d="M480 215H783V332" fill="none" stroke="#22558c" stroke-width="3"/>
+  <path d="M480 270H725V332" fill="none" stroke="#1f4d33" stroke-width="3"/>
+  <circle cx="480" cy="160" r="5" fill="#b4500f"/><circle cx="480" cy="215" r="5" fill="#22558c"/><circle cx="480" cy="270" r="5" fill="#1f4d33"/>
+  <text x="500" y="149">To the radio, rests at 3.4 V. Also PTT</text>
+  <text x="500" y="204">From the radio, 9600 baud</text>
+  <text x="500" y="259">Ground</text>
+  <g stroke="#1b211d" stroke-width="2">
+    <rect x="570" y="322" width="110" height="56" rx="8" fill="#5d675f"/>
+    <rect x="680" y="332" width="84" height="36" fill="#d9ddd5"/>
+    <rect x="764" y="332" width="6" height="36" fill="#1b211d"/>
+    <rect x="770" y="332" width="28" height="36" fill="#d9ddd5"/>
+    <rect x="798" y="332" width="6" height="36" fill="#1b211d"/>
+    <path d="M804 332h30l20 18-20 18h-30z" fill="#d9ddd5"/>
+  </g>
+  <circle cx="820" cy="332" r="5" fill="#b4500f"/><circle cx="783" cy="332" r="5" fill="#22558c"/><circle cx="725" cy="332" r="5" fill="#1f4d33"/>
+  <g text-anchor="middle"><text x="722" y="391">Sleeve</text><text x="784" y="391">Ring</text><text x="832" y="391">Tip</text></g>
+  <text x="555" y="345" text-anchor="end" font-weight="600">2.5 mm stereo plug</text>
+  <text x="555" y="366" text-anchor="end" font-size="13" fill="#5d675f">into the socket under the screw cover</text>
+  <text x="30" y="436" font-weight="600" fill="#a3201b">The radio can transmit short bursts while it is being programmed.</text>
+  <text x="30" y="458" fill="#a3201b">Keep the antenna on, choose a quiet channel, and plug in the USB end first.</text>
+</svg>
