@@ -1,6 +1,7 @@
 # Make the cable yourself with an Arduino Uno
 
-An Arduino Uno R3 can do the job of the Biltema cable. The program on the computer is the same.
+An Arduino Uno R3 can do the job of the Biltema cable. The program on the computer is the same. It has read and
+written a real 49-260, and read exactly the same as the Biltema cable.
 
 ## Parts
 
