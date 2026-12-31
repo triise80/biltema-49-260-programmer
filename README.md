@@ -18,14 +18,25 @@ This is a hobby project. It is not connected to Biltema or Puxing, and you use i
 
 ## Parts
 
-| Qty | Part | Notes |
+You need one of these: the ready-made cable, or an Arduino Uno that you wire yourself.
+
+| Qty | Ready-made cable | Notes |
 |---|---|---|
 | 1 | Programming cable [Biltema 40-979](https://www.biltema.no/) “Programvare ProTracker” | NOK 249 in 2026. Comes with a CD that you do not need |
 | 1 | USB-C to USB-A adapter | Only if your computer has no USB-A |
 
+| Qty | Arduino Uno as the cable | Notes |
+|---|---|---|
+| 1 | Arduino Uno R3 with USB cable | |
+| 1 | 2.5 mm stereo plug (three contacts) | With screw terminals, or cut a cable with such a plug |
+| 2 | Resistor, 470 Ω | |
+| 1 | Small breadboard and 7 jumper wires | |
+
+[How to make the Uno cable](docs/uno-cable.md) has the wiring diagram, the setup and what to look out for.
+
 ## Wiring
 
-With the Biltema cable there is nothing to solder. The diagram shows what is inside, in case you want to make your own.
+With the Biltema cable there is nothing to solder. The diagram shows what is inside. An Uno is wired [in another way](docs/uno-cable.md).
 
 ![Wiring diagram](docs/wiring.svg)
 
@@ -35,7 +46,7 @@ With the Biltema cable there is nothing to solder. The diagram shows what is ins
 | RXD | ring |
 | GND | sleeve |
 
-Only the Biltema cable has been tested with this program. The measurements are in [docs/protocol.md](docs/protocol.md).
+A plain 3.3 V USB serial adapter has not been tested. The measurements are in [docs/protocol.md](docs/protocol.md).
 
 ## Start the program
 
@@ -52,7 +63,7 @@ On Windows the cable may need the PL2303 driver from Prolific.
 
 ## Program the radio
 
-1. Plug the cable into USB.
+1. Plug the cable into USB. Always do this before the plug goes into the radio, and take the plug out of the radio first when you are done.
 2. Turn the radio on, with the antenna on and a quiet channel. The radio can transmit short bursts while it is being programmed.
 3. Remove the screw cover and push the 2.5 mm plug all the way in. Press **Read from radio**.
 4. Change the list, or pick a **Channel list** and press **Add these channels**. Names can be six characters. Menu item 15 (NAME) on the
@@ -85,7 +96,8 @@ Only channels, names and the lists of used and scanned channels are changed, nev
 
 | | |
 |---|---|
-| Reading and writing | Confirmed on a real 49-260 with a Mac |
+| Reading and writing | Confirmed on a real 49-260 with a Mac and the Biltema cable |
+| Arduino Uno as the cable | **Not finished.** An Uno with this wiring got the right answer from the radio, but this sketch has not read or written a radio yet |
 | High and low power | The bit is known from CHIRP and Puxing's software, but has not been measured on the air |
 | Windows and Linux | Automatic tests only, not with a radio connected |
 | Tones (CTCSS/DCS) | CTCSS works on the air. With 100.0 the radio was silent for one that sends 67.0, and with 67.0 it opened. DCS has not been tried |

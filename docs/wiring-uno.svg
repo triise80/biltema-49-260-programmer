@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 530" font-family="-apple-system, system-ui, 'Segoe UI', sans-serif" font-size="15" fill="#1b211d">
+  <title>Wiring between the computer, an Arduino Uno R3, two 470 ohm resistors and the 2.5 mm plug for the Biltema 49-260</title>
+  <rect width="920" height="530" fill="#fff"/>
+  <g fill="#f4f5f1" stroke="#1b211d" stroke-width="2">
+    <rect x="30" y="160" width="140" height="90" rx="8"/>
+    <rect x="270" y="40" width="210" height="300" rx="8"/>
+  </g>
+  <text x="100" y="202" text-anchor="middle" font-weight="600">Computer</text>
+  <text x="100" y="224" text-anchor="middle" font-size="13" fill="#5d675f">9600 baud</text>
+  <path d="M170 205H270" stroke="#1b211d" stroke-width="6"/>
+  <text x="220" y="192" text-anchor="middle" font-size="13">USB</text>
+  <text x="292" y="74" font-weight="600">Arduino Uno R3</text>
+  <text x="292" y="96" font-size="13" fill="#5d675f">arduino/biltema-cable</text>
+  <g font-weight="600" text-anchor="end"><text x="462" y="125">3.3V</text><text x="462" y="195">A0</text><text x="462" y="255">A1</text><text x="462" y="315">GND</text></g>
+  <g fill="none" stroke-width="3">
+    <path d="M480 120H560V190" stroke="#a3201b"/>
+    <path d="M480 190H820V372" stroke="#b4500f"/>
+    <path d="M480 250H783V372" stroke="#22558c"/>
+    <path d="M480 310H725V372" stroke="#1f4d33"/>
+  </g>
+  <g fill="#fff" stroke="#1b211d" stroke-width="2"><rect x="551" y="132" width="18" height="42"/><rect x="520" y="241" width="42" height="18"/></g>
+  <text x="580" y="158" font-weight="600">470 Ω</text><text x="541" y="232" text-anchor="middle" font-weight="600">470 Ω</text>
+  <circle cx="560" cy="190" r="5" fill="#b4500f"/>
+  <circle cx="480" cy="120" r="5" fill="#a3201b"/><circle cx="480" cy="190" r="5" fill="#b4500f"/><circle cx="480" cy="250" r="5" fill="#22558c"/><circle cx="480" cy="310" r="5" fill="#1f4d33"/>
+  <text x="640" y="178">To the radio. Also PTT</text>
+  <text x="590" y="238">From the radio</text>
+  <text x="500" y="298">Ground</text>
+  <g stroke="#1b211d" stroke-width="2">
+    <rect x="570" y="362" width="110" height="56" rx="8" fill="#5d675f"/>
+    <rect x="680" y="372" width="84" height="36" fill="#d9ddd5"/>
+    <rect x="764" y="372" width="6" height="36" fill="#1b211d"/>
+    <rect x="770" y="372" width="28" height="36" fill="#d9ddd5"/>
+    <rect x="798" y="372" width="6" height="36" fill="#1b211d"/>
+    <path d="M804 372h30l20 18-20 18h-30z" fill="#d9ddd5"/>
+  </g>
+  <circle cx="820" cy="372" r="5" fill="#b4500f"/><circle cx="783" cy="372" r="5" fill="#22558c"/><circle cx="725" cy="372" r="5" fill="#1f4d33"/>
+  <g text-anchor="middle"><text x="722" y="431">Sleeve</text><text x="784" y="431">Ring</text><text x="832" y="431">Tip</text></g>
+  <text x="555" y="385" text-anchor="end" font-weight="600">2.5 mm stereo plug</text>
+  <text x="555" y="406" text-anchor="end" font-size="13" fill="#5d675f">into the socket under the screw cover</text>
+  <text x="30" y="482" font-weight="600" fill="#a3201b">USB in first, and out last. Without power, the Uno makes the radio transmit with 5 W.</text>
+  <text x="30" y="504" fill="#a3201b">Use the 3.3V pin, never 5V.</text>
+</svg>

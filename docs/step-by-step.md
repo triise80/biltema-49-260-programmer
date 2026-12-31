@@ -7,7 +7,7 @@ hour the first time.
 
 - a Biltema 49-260 with a charged battery and the antenna on
 - a computer with Windows, macOS or Linux
-- the cable Biltema 40-979. You do not need the CD that comes with it
+- the cable Biltema 40-979. You do not need the CD that comes with it. You can also [make the cable with an Arduino Uno](uno-cable.md)
 
 ## 1. Install Python
 
@@ -90,7 +90,7 @@ Python and the program are already in place. Plug in the cable, start the progra
 | What you see | What to do |
 |---|---|
 | “No cable found” | Try another USB port, and press **Search again**. On Windows, the cable may need the PL2303 driver from [Prolific](https://www.prolific.com.tw/) |
-| Several cables in the list | Choose the one that says Prolific, PL2303 or USB-Serial |
+| Several cables in the list | Choose the one that says Prolific, PL2303 or USB-Serial. If you made the cable with an Uno, choose Arduino |
 | “The radio did not answer” | Turn the radio off and on, and push the plug harder. It must go all the way in |
 | “Lost contact with the cable” | Unplug the USB end, wait a few seconds, plug it in and try again |
 | The names do not show on the radio | Turn on menu item 15 (NAME) on the radio |

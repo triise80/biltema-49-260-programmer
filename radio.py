@@ -7,8 +7,8 @@ from contextlib import contextmanager
 from common import NO_TONE, TONES, UNKNOWN_TONE, RadioError, check, to_mhz
 
 NAME, SHORT_NAME = "Biltema 49-260", "49-260"
-CABLE = "the Biltema 40-979 cable"
-BAUD, STARTUP = 9600, 0.5
+CABLE = "the Biltema cable or the Arduino Uno"
+BAUD, STARTUP = 9600, 2.0  # an Uno restarts when the port is opened
 PAUSE = 2.0          # between two sessions
 CHANNELS, NAME_LENGTH, MHZ = 128, (0, 6), (134, 176)  # the factory channels have no names
 RECEIVE_ONLY = True  # transmit frequency FF FF FF FF
