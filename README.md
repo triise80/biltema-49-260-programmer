@@ -3,6 +3,8 @@
 Program the hunting radio Biltema 49-260 (ProTracker, a Puxing PX-578) from your own computer, with the cable Biltema sells for it.
 No CD drive and no old Windows computer needed. Works on macOS, Windows and Linux.
 
+**New to this?** Follow [the step-by-step guide](docs/step-by-step.md). It takes no experience.
+
 ![The program window](docs/window.jpg)
 
 - Read the radio, with a backup every time
