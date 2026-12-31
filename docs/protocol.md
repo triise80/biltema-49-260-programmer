@@ -37,7 +37,7 @@ Reading, writing and verifying are separate sessions with a pause of 2 seconds b
 |---|---|
 | 0–3 | receive frequency, BCD in units of 10 Hz, most significant pair first: `15 54 25 00` is 155.425 MHz |
 | 4–7 | transmit frequency, same format. `FF FF FF FF` is receive only (from CHIRP) |
-| 8–9 | transmit tone. `06 70` is 67.0 Hz, `FF FF` is none. DCS has bit 7 set, and bit 6 when inverted (from CHIRP) |
+| 8–9 | transmit tone, according to CHIRP. **May be swapped with the next one**, not settled. `06 70` is 67.0 Hz, `FF FF` is none. DCS has bit 7 set, and bit 6 when inverted (from CHIRP) |
 | 10–11 | receive tone, same format |
 | 12 | bit 4: high power. Bit 3: 25 kHz. Bits 0–1: busy channel lockout. `18` from the factory. **From CHIRP and the software, not measured on the air** |
 | 13 | scrambler and signalling |

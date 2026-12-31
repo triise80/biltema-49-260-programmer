@@ -88,7 +88,7 @@ Only channels, names and the lists of used and scanned channels are changed, nev
 | Reading and writing | Confirmed on a real 49-260 with a Mac |
 | High and low power | The bit is known from CHIRP and Puxing's software, but has not been measured on the air |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | **Do not rely on them yet.** They are written in the same format as the factory channels 8–14, but in the first test on the air, a receive tone did not keep the radio silent. The cause is not known |
+| Tones (CTCSS/DCS) | CTCSS works on the air when both tones are the same. **Use the same tone for both for now:** which field is for receiving is not settled, and they may be swapped. DCS has not been tried |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
 
