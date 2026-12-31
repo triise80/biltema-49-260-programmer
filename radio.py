@@ -4,7 +4,7 @@ import struct
 import time
 from contextlib import contextmanager
 
-from common import RadioError, check, to_mhz
+from common import NO_TONE, TONES, UNKNOWN_TONE, RadioError, check, to_mhz
 
 NAME, SHORT_NAME = "Biltema 49-260", "49-260"
 CABLE = "the Biltema 40-979 cable"
@@ -73,14 +73,16 @@ def _pack_frequency(hz):
     return bytes.fromhex(f"{hz // 10:08d}")
 
 
-def _show_tone(field):
-    """CTCSS as "67.0", DCS as "D023N" or "D023I"."""
-    if field == b"\xff\xff":
-        return ""
-    value = _parse_bcd([field[0] & 0x3F, field[1]])
-    if value is None:
-        return "?"
-    return f"D{value:03d}{'I' if field[0] & 0x40 else 'N'}" if field[0] & 0x80 else f"{value / 10:.1f}"
+def _pack_tone(tone):
+    """BCD, most significant pair first: 06 70 is 67.0 Hz, 80 23 is D023N and C0 23 is D023I."""
+    if not tone:
+        return NO_TONE
+    if tone[0] != "D":
+        return bytes.fromhex(tone.replace(".", "").zfill(4))
+    return bytes([(0xC0 if tone[4] == "I" else 0x80) + int(tone[1]), int(tone[2:4], 16)])
+
+
+_TONE_NAMES = {_pack_tone(tone): tone for tone in ("", *TONES)}
 
 
 def _bit(image, table, number):
@@ -102,10 +104,11 @@ def read_channels(image):
         if rx is None or tx is None and raw[4:8] != EMPTY:
             raise RadioError(f"Slot {number} has a format this program does not know.")
         name = image[NAMES + (number - 1) * NAME_RECORD:][:NAME_LENGTH[1]]
-        tones = [t for t in map(_show_tone, (raw[8:10], raw[10:12])) if t]
         channels.append({"number": number, "name": "".join(chr(b) for b in name if 32 <= b < 127).rstrip(),
                          "rx": to_mhz(rx * 10), "tx": None if tx is None else to_mhz(tx * 10),
-                         "power": "high" if raw[12] & HIGH else "low", "tone": " / ".join(dict.fromkeys(tones)),
+                         "power": "high" if raw[12] & HIGH else "low",
+                         "rx_tone": _TONE_NAMES.get(raw[10:12], UNKNOWN_TONE),
+                         "tx_tone": _TONE_NAMES.get(raw[8:10], UNKNOWN_TONE),
                          "raw": raw.hex() + f"{_bit(image, SCAN, number):02x}"})
     return channels
 
@@ -118,8 +121,11 @@ def apply(image, channels):
     for table in (IN_USE, SCAN):
         new[table:table + CHANNELS // 8] = bytes(CHANNELS // 8)
     for c in check(channels, CHANNELS, NAME_LENGTH, MHZ, BLANK):
-        raw = bytearray(c.raw[:RECORD])  # tones and flags we do not touch are kept
+        raw = bytearray(c.raw[:RECORD])  # flags we do not touch are kept
         raw[:8] = _pack_frequency(c.rx) + (EMPTY if c.tx is None else _pack_frequency(c.tx))
+        for start, tone in ((8, c.tx_tone), (10, c.rx_tone)):
+            if tone != UNKNOWN_TONE:
+                raw[start:start + 2] = _pack_tone(tone)
         raw[12] = raw[12] & ~HIGH | HIGH * (c.power == "high")
         new[(c.number - 1) * RECORD:c.number * RECORD] = raw
         start = NAMES + (c.number - 1) * NAME_RECORD

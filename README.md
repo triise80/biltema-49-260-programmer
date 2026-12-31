@@ -8,6 +8,7 @@ No CD drive and no old Windows computer needed. Works on macOS, Windows and Linu
 - Read the radio, with a backup every time
 - Add, change and remove channels, up to 128
 - High or low power per channel, a separate transmit frequency, or receive only
+- Tones (CTCSS and DCS) per channel, for receiving and transmitting
 - Ready-made lists: hunting (Sweden and Norway), maritime VHF, sikringsradio and sanking
 - Restore the channels from a backup
 
@@ -60,6 +61,14 @@ On Windows the cable may need the PL2303 driver from Prolific.
 If something goes wrong, open the latest backup in the window and write it to the radio. If the cable locks up, unplug the USB end and
 plug it in again.
 
+## Tones
+
+Tones let a radio ignore others on the same frequency. Each channel can have one of 50 CTCSS tones (`67.0`) or 104 DCS codes (`D023N`, or
+`D023I` for inverted), and they can differ for receiving and transmitting. Pick from the list or type it. Empty means none.
+
+**With a receive tone, the radio stays silent unless the other radio sends the same tone.** You can still disturb others, and be
+disturbed by them.
+
 ## How it protects the radio
 
 Every write does the same steps, and stops at the first mismatch:
@@ -77,7 +86,7 @@ Only channels, names and the lists of used and scanned channels are changed, nev
 | Reading and writing | The same steps have read and programmed a real 49-260 with an earlier command line tool. This window has so far only been used with a simulated radio |
 | High and low power | The bit is known from CHIRP and Puxing's software, but has not been measured on the air |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | Shown and kept, but cannot be edited |
+| Tones (CTCSS/DCS) | 67.0 Hz is what the factory channels 8–14 use. DCS, and which of the two tones is for receiving, are known from CHIRP and have not been tried on the air |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
 

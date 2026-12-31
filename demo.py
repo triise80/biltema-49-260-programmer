@@ -4,7 +4,6 @@ import radio
 
 _SWEDISH = ("155.425", "155.475", "155.500", "155.525", "156.000", "155.400", "155.450")
 _NORWEGIAN = ("143.900", "139.400", "143.350", "138.850", "143.250", "138.750")
-_WITH_TONE = "ffffffffffffffff067006701800ffff01"  # 67.0 Hz
 # Page 38 of the manual. The factory channels have no names, so these are ours.
 FACTORY = ([(f"SVE {i}", f) for i, f in enumerate(_SWEDISH, 1)] + [(f"SVE{i}T", f) for i, f in enumerate(_SWEDISH, 1)]
            + [(f"JAKT {i}", f) for i, f in enumerate(_NORWEGIAN, 1)])
@@ -15,8 +14,8 @@ def factory_image():
     image[0x0C40:0x0C50] = b"PX-5281\xff" + bytes.fromhex("1340176013401760")
     image[0x0FC0:0x1000] = bytes(range(64))  # stands in for calibration, which is unique to each radio
     return radio.apply(bytes(image), [
-        {"number": i, "name": name, "rx": f, "tx": f, "power": "high", "raw": _WITH_TONE if 8 <= i <= 14 else ""}
-        for i, (name, f) in enumerate(FACTORY, 1)])
+        {"number": i, "name": name, "rx": f, "tx": f, "power": "high", "rx_tone": tone, "tx_tone": tone}
+        for i, (name, f) in enumerate(FACTORY, 1) for tone in ["67.0" if 8 <= i <= 14 else ""]])
 
 
 class FakeRadio:

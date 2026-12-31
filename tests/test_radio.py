@@ -24,11 +24,30 @@ class Biltema(unittest.TestCase):
     def test_power_changes_only_its_own_bit(self):
         image = demo.factory_image()
         channels = radio.read_channels(image)
-        self.assertEqual((channels[0]["tone"], channels[7]["tone"]), ("", "67.0"))
         channels[7]["power"] = "low"
         new = radio.apply(image, channels)
         self.assertEqual([(i, a, b) for i, (a, b) in enumerate(zip(image, new)) if a != b],
                          [(7 * 16 + 12, 0x18, 0x08)])
+
+    def test_tones(self):
+        channels = radio.read_channels(demo.factory_image())
+        self.assertEqual([(c["rx_tone"], c["tx_tone"]) for c in channels[6:8]], [("", ""), ("67.0", "67.0")])
+        channels[0].update(rx_tone="67.0", tx_tone="254.1")
+        channels[1].update(rx_tone="D023N", tx_tone="D754I")
+        channels[7].update(rx_tone="", tx_tone="")
+        image = radio.apply(demo.factory_image(), channels)
+        self.assertEqual(image[0x08:0x0C].hex(" "), "25 41 06 70")  # transmit first, then receive
+        self.assertEqual(image[0x18:0x1C].hex(" "), "c7 54 80 23")
+        self.assertEqual(image[0x78:0x7C], b"\xff" * 4)
+        self.assertEqual([(c["rx_tone"], c["tx_tone"]) for c in radio.read_channels(image)[:2]],
+                         [("67.0", "254.1"), ("D023N", "D754I")])
+
+    def test_unknown_tones_are_kept(self):
+        image = bytearray(demo.factory_image())
+        image[0x08:0x0C] = bytes.fromhex("0671ab12")
+        channels = radio.read_channels(bytes(image))
+        self.assertEqual((channels[0]["rx_tone"], channels[0]["tx_tone"]), ("?", "?"))
+        self.assertEqual(radio.apply(bytes(image), channels), image)
 
     def test_scan_and_receive_only(self):
         image = bytearray(demo.factory_image())
