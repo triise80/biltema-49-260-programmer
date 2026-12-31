@@ -15,7 +15,7 @@ RECEIVE_ONLY = True  # transmit frequency FF FF FF FF
 
 SIZE, BLOCK = 0x1000, 64
 WRITABLE = range(0, 0x0C40, BLOCK)  # channels, names and channel maps. Model, settings and calibration come after
-VOLATILE = set()
+VOLATILE = {0x0C69}  # selected channel. The radio writes it by itself
 RECORD, NAMES, NAME_RECORD = 16, 0x0800, 8
 IN_USE, SCAN = 0x0C20, 0x0C30       # one bit per channel, channel 1 is bit 0
 EMPTY = b"\xff" * 4
@@ -107,8 +107,8 @@ def read_channels(image):
         channels.append({"number": number, "name": "".join(chr(b) for b in name if 32 <= b < 127).rstrip(),
                          "rx": to_mhz(rx * 10), "tx": None if tx is None else to_mhz(tx * 10),
                          "power": "high" if raw[12] & HIGH else "low",
-                         "rx_tone": _TONE_NAMES.get(raw[10:12], UNKNOWN_TONE),
-                         "tx_tone": _TONE_NAMES.get(raw[8:10], UNKNOWN_TONE),
+                         "rx_tone": _TONE_NAMES.get(raw[8:10], UNKNOWN_TONE),
+                         "tx_tone": _TONE_NAMES.get(raw[10:12], UNKNOWN_TONE),
                          "raw": raw.hex() + f"{_bit(image, SCAN, number):02x}"})
     return channels
 
@@ -123,7 +123,7 @@ def apply(image, channels):
     for c in check(channels, CHANNELS, NAME_LENGTH, MHZ, BLANK):
         raw = bytearray(c.raw[:RECORD])  # flags we do not touch are kept
         raw[:8] = _pack_frequency(c.rx) + (EMPTY if c.tx is None else _pack_frequency(c.tx))
-        for start, tone in ((8, c.tx_tone), (10, c.rx_tone)):
+        for start, tone in ((8, c.rx_tone), (10, c.tx_tone)):  # not in the order CHIRP says
             if tone != UNKNOWN_TONE:
                 raw[start:start + 2] = _pack_tone(tone)
         raw[12] = raw[12] & ~HIGH | HIGH * (c.power == "high")

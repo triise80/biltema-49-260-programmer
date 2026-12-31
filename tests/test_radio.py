@@ -36,8 +36,8 @@ class Biltema(unittest.TestCase):
         channels[1].update(rx_tone="D023N", tx_tone="D754I")
         channels[7].update(rx_tone="", tx_tone="")
         image = radio.apply(demo.factory_image(), channels)
-        self.assertEqual(image[0x08:0x0C].hex(" "), "25 41 06 70")  # transmit first, then receive
-        self.assertEqual(image[0x18:0x1C].hex(" "), "c7 54 80 23")
+        self.assertEqual(image[0x08:0x0C].hex(" "), "06 70 25 41")  # receive first, then transmit, like menu 13 on a real radio
+        self.assertEqual(image[0x18:0x1C].hex(" "), "80 23 c7 54")
         self.assertEqual(image[0x78:0x7C], b"\xff" * 4)
         self.assertEqual([(c["rx_tone"], c["tx_tone"]) for c in radio.read_channels(image)[:2]],
                          [("67.0", "254.1"), ("D023N", "D754I")])
