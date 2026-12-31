@@ -97,7 +97,7 @@ Only channels, names and the lists of used and scanned channels are changed, nev
 | | |
 |---|---|
 | Reading and writing | Confirmed on a real 49-260 with a Mac and the Biltema cable |
-| Arduino Uno as the cable | Confirmed on a real 49-260 with a Mac. It read exactly the same memory as the Biltema cable, and has removed channels |
+| Arduino Uno as the cable | Confirmed on a real 49-260 with a Mac. It read exactly the same memory as the Biltema cable, and has removed channels. The Uno program has since been extended to also support the Hunter F5, and **that version has not been tried on a 49-260 yet** |
 | High and low power | The bit is known from CHIRP and Puxing's software, but has not been measured on the air |
 | Windows and Linux | Automatic tests only, not with a radio connected |
 | Tones (CTCSS/DCS) | CTCSS works on the air. With 100.0 the radio was silent for one that sends 67.0, and with 67.0 it opened. DCS has not been tried |

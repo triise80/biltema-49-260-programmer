@@ -10,7 +10,7 @@
   <path d="M170 205H270" stroke="#1b211d" stroke-width="6"/>
   <text x="220" y="192" text-anchor="middle" font-size="13">USB</text>
   <text x="292" y="74" font-weight="600">Arduino Uno R3</text>
-  <text x="292" y="96" font-size="13" fill="#5d675f">arduino/biltema-cable</text>
+  <text x="292" y="96" font-size="13" fill="#5d675f">arduino/radio-cable</text>
   <g font-weight="600" text-anchor="end"><text x="462" y="125">3.3V</text><text x="462" y="195">A0</text><text x="462" y="255">A1</text><text x="462" y="315">GND</text></g>
   <g fill="none" stroke-width="3">
     <path d="M480 120H560V190" stroke="#a3201b"/>

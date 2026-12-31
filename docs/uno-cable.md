@@ -36,10 +36,13 @@ Do this once, **with the plug out of the radio**.
 
 1. Download this project ([how](step-by-step.md#2-download-this-program)), and install the [Arduino IDE](https://www.arduino.cc/en/software).
 2. Connect the Uno to the computer.
-3. Open `arduino`, then `biltema-cable`, and double-click **biltema-cable.ino**.
+3. Open `arduino`, then `radio-cable`, and double-click **radio-cable.ino**.
 4. At the top of the window, open **Select Board** and choose **Arduino Uno**. If the IDE offers to install something for the board, say yes.
 5. Press the round button with an arrow (→), and wait until it says “Done uploading”.
 6. Close the Arduino IDE. If it stays open, it can block the cable.
+
+The same Uno program also works for the [Hunter F5](https://github.com/triise80/hunter-f5-programmer), which has its own two wires. Both sets
+of wires can stay on the Uno, but connect only one radio at a time, and never put the 2.5 mm plug in the F5.
 
 ## Check before you connect the radio
 
