@@ -85,10 +85,10 @@ Only channels, names and the lists of used and scanned channels are changed, nev
 
 | | |
 |---|---|
-| Reading and writing | The same steps have read and programmed a real 49-260 with an earlier command line tool. This window has so far only been used with a simulated radio |
+| Reading and writing | Confirmed on a real 49-260 with a Mac |
 | High and low power | The bit is known from CHIRP and Puxing's software, but has not been measured on the air |
 | Windows and Linux | Automatic tests only, not with a radio connected |
-| Tones (CTCSS/DCS) | 67.0 Hz is what the factory channels 8–14 use. DCS, and which of the two tones is for receiving, are known from CHIRP and have not been tried on the air |
+| Tones (CTCSS/DCS) | **Do not rely on them yet.** They are written in the same format as the factory channels 8–14, but in the first test on the air, a receive tone did not keep the radio silent. The cause is not known |
 
 The protocol and the memory map are described in [docs/protocol.md](docs/protocol.md).
 
